@@ -1,0 +1,20 @@
+// Name tags in the scene: who it is and what it does right now. Only as many as fit without covering each other;
+// newcomers and finishers go first, then whoever made the latest real step.
+import * as THREE from '../vendor/three.module.min.js';
+export class Tags {
+  constructor(root, project) { this.root = root; this.project = project; this.on = new Map(); this.v = new THREE.Vector3(); this.next = 0; this.pool = []; }
+  make() { const d = this.pool.pop() || Object.assign(document.createElement('div'), { className: 'tag' }); if (!d.firstChild) d.append(document.createElement('b'), document.createElement('span')); this.root.append(d); return d; }
+  text(e, t) { const a = e.a; if (e.leaving) return null; if (a.status === 'failed') return ['Failed', 'failed']; if (a.status === 'done') return t - (e.doneAt ?? -99) < 9 ? ['Finished', 'done'] : null; if (a.status === 'waiting') return ['Not started', 'waiting']; return [a.status === 'quiet' ? 'Quiet, still running' : a.now || 'Starting', a.status]; }
+  rank(e, t, sel) { const a = e.a; if (e.key === sel) return 9; if (!e.bug || e.wait > 0) return -1; if (e.bornAt && t - e.bornAt < 14) return 7; if (a.status === 'done') return 6; if (a.status === 'failed') return 2; return (this.on.has(e.key) ? 3.4 : 3) + Math.max(0, 1 - ((this.now - (a.lastActivityAt || 0)) / 60000)) * .8 - (a.status === 'quiet' ? 1 : 0); }
+  place(e) { const b = e.bug?.visible ? e.bug : null, p = b ? b.pos : e.egg?.pos || e.eggPos; return this.project(this.v.copy(p).setY(p.y + (b ? (1.42 - .75 * Math.max(0, b.p.fold) * (e.asleep ? 1 : 0)) * b.scale + Math.max(-.9, b.o.y) : e.egg?.cracked ? 1.15 : .95)), {}); }
+  update(t, list, { sel, max, now, blocks, bounds, focus }) {
+    this.now = now;
+    if (t > this.next) { this.next = t + .5; const c = list.map(e => ({ e, k: this.rank(e, t, sel), s: this.text(e, t) })).filter(x => x.s && x.k >= 0 && (!focus || x.e.key === sel)).sort((a, b) => b.k - a.k), boxes = blocks.slice(), keep = new Set(); let n = 0;
+      for (const { e, s } of c) { if (n >= max && e.key !== sel) break; let q = this.on.get(e.key); const d = q?.d || this.make(); if (!q) { q = { d }; d.style.opacity = 0; } const name = e.a.title, w0 = d.className; if (d.firstChild.textContent !== name) d.firstChild.textContent = name; if (d.lastChild.textContent !== s[0]) d.lastChild.textContent = s[0]; d.className = 'tag s-' + s[1]; if (!q.w || w0 !== d.className || q.l !== s[0]) { q.w = d.offsetWidth; q.h = d.offsetHeight; q.l = s[0]; }
+        // above the creature if there is room, else a little higher or to a side, so two that start together both keep a name
+        const o = this.place(e); let hit = null; for (const [dx, dy] of [[0, 0], [q.w * .55 + 8, 6], [-q.w * .55 - 8, 6], [0, -q.h - 6], [q.w * .55 + 8, q.h + 10], [-q.w * .55 - 8, q.h + 10]]) { const x = Math.max(bounds.l, Math.min(bounds.r - q.w, o.x - q.w / 2 + dx)), y = o.y - q.h + dy, box = [x - 2, y - 2, x + q.w + 2, y + q.h + 2]; if (o.z > 1 || y < bounds.t || y > bounds.b - 20) continue; if (e.key === sel || !boxes.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) { hit = [dx, dy, box]; break; } }
+        if (!hit) { if (!this.on.has(e.key)) { d.remove(); this.pool.push(d); } continue; } q.dx = hit[0]; q.dy = hit[1]; if (q.cx === undefined) { q.cx = q.dx; q.cy = q.dy; } boxes.push(hit[2]); keep.add(e.key); q.e = e; this.on.set(e.key, q); n++; }
+      for (const [k, q] of this.on) if (!keep.has(k)) { this.on.delete(k); q.d.style.opacity = 0; setTimeout(() => { if (![...this.on.values()].includes(q)) { q.d.remove(); q.d.style.opacity = 0; this.pool.push(q.d); } }, 260); } }
+    this.boxes = []; for (const q of this.on.values()) { q.cx += (q.dx - q.cx) * .15; q.cy += (q.dy - q.cy) * .15; const o = this.place(q.e), x = Math.max(bounds.l, Math.min(bounds.r - q.w, o.x - q.w / 2 + q.cx)), y = o.y - q.h + q.cy; q.d.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; q.d.style.opacity = 1; this.boxes.push([x, y, x + q.w, y + q.h]); }
+  }
+}

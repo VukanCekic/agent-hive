@@ -1,0 +1,17 @@
+// The rules for which chat is on screen, and what survives cleaning. Run: node --test test/view.test.mjs
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { clean, inOrder, viewOf, Mock } from '../public/js/data.js';
+const C = (id, status, x = {}) => ({ id, name: 'Chat ' + id, host: 'claude', status, ...x }), A = (id, chat, status, x = {}) => ({ id, chat, title: id, kind: 'helper', role: 'builder', status, ...x }), S = (chats, agents = [], events = []) => clean({ generatedAt: 1, chats, agents, events });
+test('shows only the helpers and events of the chat on screen', () => { const v = viewOf(S([C('a', 'working'), C('b', 'working')], [A('1', 'a', 'working'), A('2', 'b', 'working')], [{ chat: 'a', text: 'x' }, { chat: 'b', text: 'y' }]), 'b'); assert.equal(v.chat.key, 'b'); assert.deepEqual(v.agents.map(a => a.key), ['2']); assert.deepEqual(v.events.map(e => e.text), ['y']); assert.equal(v.i, 1); });
+test('starts on a working chat', () => assert.equal(viewOf(S([C('a', 'idle'), C('b', 'working')]), null).chat.key, 'b'));
+test('stays on the chosen chat when another one works', () => assert.equal(viewOf(S([C('a', 'working'), C('b', 'idle')]), 'b').chat.key, 'b'));
+test('stays on a finished chat while its helpers still run', () => assert.equal(viewOf(S([C('a', 'working'), C('b', 'done')], [A('1', 'b', 'working')]), 'b').chat.key, 'b'));
+test('leaves a finished chat when another one works', () => assert.equal(viewOf(S([C('a', 'working'), C('b', 'done')]), 'b').chat.key, 'a'));
+test('a finished chat the person opened stays open', () => assert.equal(viewOf(S([C('a', 'working'), C('b', 'done')]), 'b', true).chat.key, 'b'));
+test('the order of the chats does not follow who spoke last', () => assert.deepEqual(inOrder([{ key: 'b', startedAt: 2 }, { key: 'c', startedAt: 3 }, { key: 'a', startedAt: 1 }]).map(c => c.key), ['a', 'b', 'c']));
+test('the tool of a chat has a name for people', () => assert.deepEqual(S([C('a', 'idle'), C('b', 'idle', { host: 'other', tool: 'My tool' }), C('c', 'idle', { host: 'other' })]).chats.map(c => c.tool), ['Claude', 'My tool', 'Another tool']));
+test('no chats is not an error', () => { const v = viewOf(S([]), 'x'); assert.equal(v.chat, null); assert.deepEqual(v.agents, []); });
+test('unknown numbers stay unknown', () => { const a = S([C('a', 'working')], [A('1', 'a', 'working', { steps: null, tokens: undefined })]).agents[0]; assert.equal(a.steps, null); assert.equal(a.tokens, null); });
+test('strange values fall back safely', () => { const s = S([C('a', 'nonsense')], [A('1', 'a', 'nonsense', { role: 'nonsense' })]); assert.equal(s.chats[0].status, 'done'); assert.equal(s.agents[0].status, 'waiting'); assert.equal(s.agents[0].track, 'worker'); });
+test('double ids do not merge two creatures', () => assert.equal(new Set(S([C('a', 'working')], [A('1', 'a', 'done'), A('1', 'a', 'working')]).agents.map(a => a.key)).size, 2));
+test('data in an old format is refused', () => { assert.equal(clean({ agents: [] }), null); assert.equal(clean(null), null); });
+test('the demo speaks the same format', () => { let s; const m = new Mock(x => { s = x; }, () => {}, new URLSearchParams('freeze&t=33')); m.tick(); assert.equal(s.chats.length, 3); assert.ok(s.agents.every(a => s.chats.some(c => c.key === a.chat))); assert.ok(s.agents.some(a => a.status === 'working')); assert.ok(!s.agents.some(a => a.status === 'waiting' && a.kind !== 'task')); });

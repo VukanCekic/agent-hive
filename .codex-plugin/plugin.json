@@ -1,0 +1,20 @@
+{
+  "name": "agent-hive",
+  "version": "0.2.3",
+  "description": "See your coding agents as live creatures in a 3D hive, on a page that runs only on your own computer.",
+  "author": { "name": "agent-hive contributors" },
+  "license": "MIT",
+  "repository": "https://github.com/VukanCekic/agent-hive",
+  "keywords": ["agents", "subagents", "monitor", "visualization", "local"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Agent Hive",
+    "shortDescription": "Your coding agents as a live 3D hive",
+    "longDescription": "A local page that shows which agents work, what kind of work they do and what came out of it. Nothing leaves this computer.",
+    "developerName": "agent-hive contributors",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "defaultPrompt": ["Open the hive"]
+  }
+}

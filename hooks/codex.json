@@ -1,0 +1,62 @@
+{
+  "description": "agent-hive for Codex: notes which agent works, in plain words, for a local page. Never blocks anything. Without Node it does nothing.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|(collaboration[._]*)?(spawn_agent|wait|wait_agent|close_agent|interrupt_agent)|mcp__.*)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "timeout": 3 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/bin/emit.mjs\" --host codex ; exit 0 # & exit 0", "timeout": 3 }
+        ]
+      }
+    ]
+  }
+}

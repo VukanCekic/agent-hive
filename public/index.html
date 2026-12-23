@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The hive">
+<title>The hive</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="css/hive.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Live 3D scene of the hive. Every agent is a small creature. The list button gives the same facts as text."></canvas>
+<div id="signs" aria-hidden="true"></div>
+
+<header class="top">
+  <h1 id="chat">The hive</h1>
+  <p id="link" class="link" role="status"><i></i><span>connecting</span></p>
+  <dl id="res" class="res"></dl>
+</header>
+
+<section id="console" class="console" aria-label="Command console">
+  <nav id="groups" class="groups" aria-label="Kinds of work"></nav>
+  <div class="deck">
+    <div id="sel" class="sel"></div>
+    <div id="face" class="face" aria-hidden="true"><i></i></div>
+    <div id="cmds" class="cmds"></div>
+  </div>
+</section>
+
+<section id="list" class="list" role="dialog" aria-modal="true" aria-labelledby="ltitle" hidden>
+  <div class="lhead"><h2 id="ltitle">Everyone in the hive</h2><button class="x" type="button" id="closelist" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="lbody" class="lbody"></div>
+</section>
+
+<p id="boot" class="boot"><span>Waking the hive</span></p>
+<noscript><p class="boot"><span>This page needs JavaScript.</span></p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

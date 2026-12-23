@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-hive",
+  "displayName": "Agent Hive",
+  "version": "0.2.3",
+  "description": "See your coding agents as live creatures in a 3D hive, on a page that runs only on your own computer. Nothing leaves this machine.",
+  "suggestedPrompts": ["Open the hive"],
+  "author": { "name": "agent-hive contributors" },
+  "license": "MIT",
+  "repository": "https://github.com/VukanCekic/agent-hive",
+  "keywords": ["agents", "subagents", "monitor", "visualization", "local"]
+}

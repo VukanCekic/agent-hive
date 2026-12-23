@@ -1,0 +1,14 @@
+{
+  "name": "agent-hive",
+  "description": "The agent-hive plugin, straight from its own repository.",
+  "owner": { "name": "agent-hive contributors" },
+  "plugins": [
+    {
+      "name": "agent-hive",
+      "source": "./",
+      "description": "See your coding agents as live creatures in a 3D hive, on a page that runs only on your own computer.",
+      "category": "productivity",
+      "license": "MIT"
+    }
+  ]
+}

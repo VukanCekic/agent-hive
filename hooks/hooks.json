@@ -1,0 +1,91 @@
+{
+  "description": "agent-hive for Claude Code: notes which agent works, in plain words, for a local page. Never blocks anything. Without Node it does nothing.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Agent|Task|TaskStop|KillShell|Bash|PowerShell|Monitor|Workflow|WebFetch|WebSearch|AskUserQuestion|ExitPlanMode|mcp__.*)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^(Agent|Task|Bash|PowerShell|Monitor|Workflow|WebFetch|WebSearch|AskUserQuestion|ExitPlanMode|mcp__.*)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "async": true, "timeout": 10 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0", "timeout": 5 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/emit.mjs\" --host claude; exit 0" }
+        ]
+      }
+    ]
+  }
+}
